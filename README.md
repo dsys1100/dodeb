@@ -3,11 +3,17 @@
 It's simple. Docker+Debian. I wanted to call this project "Minideb", but that name is already [taken](https://github.com/bitnami/minideb).  
 Here’s a fun fact that Russian speakers will get-the word "додеп" popped into my head, which is why I chose this title :)
 
+<details>
+<summary>Screenshot (From VirtualMachine)</summary>
+
+![Screenshot](media/ssvm.png)
+</details>
+
 ## How to use this?
 
 **Internet is required**, because is netinstall iso.  
 The initial steps are the same as for a standard Debian installation. There is no language selection because the UI must be in English, keyboard is us. Enter proxy if necessary, create user, partition disk. Reboot after downloading and installing OS.  
-My tweaks in this "OS": Grub timeout = 1 sec, only needed drivers in initramfs, and a Docker included.
+My tweaks in this "Distro": Grub timeout = 1 sec, only needed drivers in initramfs, a Docker included. And it takes up only about 1GB.
 
 # Why does it exist?
 
@@ -25,3 +31,8 @@ Anyway, take a look at my repositories. I mostly created them just for fun, and 
 # How is it created?
 
 It’s all straightforward - check out Workflows. Downloading the minimal installer, which is under 100 MB, editing the installation script so that the necessary packages are installed on the final system, do a bit of system configuration, and removing any unnecessary packages. Personally, I only need Docker and coreutils, but sometimes I need to install something else, and in this case I can easily do so, since it’s just a slightly stripped-down version of the default Debian system.
+
+# To do:
+
+- Autoremove kernels except current.
+- Reduced size of installed system.
